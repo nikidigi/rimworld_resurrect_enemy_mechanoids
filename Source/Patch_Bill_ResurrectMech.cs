@@ -17,10 +17,9 @@ namespace ResurrectEnemyMechanoids
                 AccessTools.Method(typeof(Bill), nameof(Bill.IsFixedOrAllowedIngredient), [typeof(Thing)]),
                 virtualCall: false);
 
-        static void Postfix(Bill_ResurrectMech __instance, ref bool __result, Thing thing)
+        static bool Prefix(Bill_ResurrectMech __instance, ref bool __result, Thing thing)
         {
-            if (!__result
-                && thing is Corpse corpse
+            if (thing is Corpse corpse
                 && corpse.InnerPawn.RaceProps.IsMechanoid
                 && corpse.InnerPawn.Faction != Faction.OfPlayer
                 && __instance.recipe.fixedIngredientFilter.Allows(AllowCorpsesMechEnemy))
@@ -31,7 +30,11 @@ namespace ResurrectEnemyMechanoids
                 {
                     Log.Message("ResurrectEnemyMechanoids | Allowing resurrection of enemy mech " + corpse.InnerPawn);
                 }
+
+                return false;
             }
+
+            return true;
         }
     }
 
