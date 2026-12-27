@@ -8,7 +8,7 @@ namespace ResurrectEnemyMechanoids
     [HarmonyPatch(typeof(CompAbilityEffect_ResurrectMech), nameof(CompAbilityEffect_ResurrectMech.Apply))]
     class Patch_CompAbilityEffect_ResurrectMech_Apply
     {
-        static void Prefix(ref LocalTargetInfo target, out Pawn __state)
+        static void Prefix(LocalTargetInfo target, out Pawn __state)
         {
             Corpse corpse = (Corpse)target.Thing;
 

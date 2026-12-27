@@ -8,7 +8,7 @@ namespace ResurrectEnemyMechanoids
     [HarmonyPatch(typeof(Verb_CastAbility), nameof(Verb_CastAbility.OrderForceTarget))]
     class Patch_Verb_CastAbility_OrderForceTarget
     {
-        static bool Prefix(Verb_CastAbility __instance, ref LocalTargetInfo target)
+        static bool Prefix(Verb_CastAbility __instance, LocalTargetInfo target)
         {
             if (__instance.ability.def != AbilityDefOf.ResurrectionMech)
             {
@@ -35,7 +35,7 @@ namespace ResurrectEnemyMechanoids
     [HarmonyPatch(typeof(Verb_CastAbility), nameof(Verb_CastAbility.IsApplicableTo))]
     class Patch_Verb_CastAbility_IsApplicableTo
     {
-        static bool Prefix(Verb_CastAbility __instance, ref bool __result, ref LocalTargetInfo target)
+        static bool Prefix(Verb_CastAbility __instance, ref bool __result, LocalTargetInfo target)
         {
             if (__instance.ability.def != AbilityDefOf.ResurrectionMech)
             {
